@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>كويز الثقافة العامة</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="container">
+      <h1 class="logo">ثقافة عامة</h1>
+      <nav class="top-nav">
+        <button class="btn ghost" onclick="window.location.href='index.html'">الرئيسية</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="app">
+    <!-- شاشة الكويز -->
+    <section id="screen-quiz" class="screen active">
+      <div class="container quiz-container">
+        <div class="quiz-header">
+          <h2 id="quiz-title">كويز الثقافة العامة</h2>
+          <div class="quiz-meta">
+            <span id="progress" class="badge info"></span>
+          </div>
+        </div>
+
+        <div id="question-card" class="card">
+          <div class="question-text" id="question-text"></div>
+          <div id="answers" class="answers"></div>
+          <div class="quiz-actions">
+            <button id="btn-next" class="btn primary">السؤال التالي</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <div class="container">
+      <small>كويز الثقافة العامة — جزء من المشروع</small>
+    </div>
+  </footer>
+
+  <!-- ربط ملفات الأسئلة والمنطق -->
+  <script src="culture-data.js"></script>
+  <script src="culture-app.js"></script>
+</body>
+</html>

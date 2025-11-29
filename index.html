@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>كويز الطلاب | متعدد المواضيع</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="container">
+      <h1 class="logo">كويز الطلاب</h1>
+      <nav class="top-nav">
+        <button class="btn ghost" id="btn-home">الرئيسية</button>
+        <button class="btn ghost" id="btn-reset">إعادة التعيين</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="app">
+    <!-- شاشة اختيار المواضيع -->
+    <section id="screen-topics" class="screen active">
+      <div class="container">
+        <h2 id="topics-title">اختر الموضوع</h2>
+        <p class="subtitle">اختر بابًا لبدء الإجابة على الأسئلة.</p>
+        <div id="topics-grid" class="grid"></div>
+      </div>
+    </section>
+
+    <!-- شاشة الكويز -->
+    <section id="screen-quiz" class="screen">
+      <div class="container quiz-container">
+        <div class="quiz-header">
+          <h2 id="quiz-title">الكويز</h2>
+          <div class="quiz-meta">
+            <span id="topic-name" class="badge"></span>
+            <span id="progress" class="badge info"></span>
+          </div>
+        </div>
+
+        <div id="question-card" class="card">
+          <div class="question-text" id="question-text"></div>
+          <div id="answers" class="answers"></div>
+          <div class="quiz-actions">
+            <!-- الزر غير معطّل من البداية -->
+            <button id="btn-next" class="btn primary">السؤال التالي</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- شاشة النتيجة -->
+    <section id="screen-result" class="screen">
+      <div class="container result-container">
+        <h2>النتيجة</h2>
+        <div class="card result-card">
+          <p id="result-summary"></p>
+          <div class="result-actions">
+            <button id="btn-retry" class="btn">إعادة المحاولة</button>
+            <button id="btn-topics" class="btn ghost">اختيار موضوع آخر</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <div class="container">
+      <small>صُنع بحُب لأجل الطلبة</small>
+    </div>
+  </footer>
+
+  <!-- ربط ملفات الأسئلة والمنطق -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

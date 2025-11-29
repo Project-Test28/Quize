@@ -1,0 +1,186 @@
+:root {
+  --bg: #f5f7fa;          /* خلفية فاتحة مريحة */
+  --surface: #ffffff;     /* سطح أبيض نقي */
+  --card: #e3eaf2;        /* بطاقات بلون أزرق فاتح */
+  --primary: #4f46e5;     /* بنفسجي/أزرق أنيق */
+  --primary-700: #3730a3; /* درجة أغمق للـ hover */
+  --text: #1f2937;        /* نص داكن لسهولة القراءة */
+  --muted: #6b7280;       /* نص ثانوي رمادي */
+  --success: #10b981;     /* أخضر للنجاح */
+  --danger: #ef4444;      /* أحمر للأخطاء */
+  --shadow: 0 6px 20px rgba(0,0,0,0.15); /* ظل أخف */
+  --radius: 12px;         /* زوايا أنعم */
+}
+
+body {
+  margin: 0;
+  font-family: 'Cairo', sans-serif;
+  background: linear-gradient(135deg, #f5f7fa, #e3eaf2); /* خلفية بتدرج */
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.container {
+  width: 92%;
+  max-width: 1200px;
+  margin: auto;
+  text-align: center; /* لتوسيط محتوى صفحة النتيجة */
+}
+
+.app-header {
+  background: var(--surface);
+  padding: 15px;
+  box-shadow: var(--shadow);
+}
+.logo {
+  font-size: 24px;
+  font-weight: bold;
+  color: var(--primary);
+}
+
+.btn {
+  padding: 10px 16px;
+  border-radius: 12px;
+  cursor: pointer;
+  border: none;
+  transition: background 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+}
+.btn.primary {
+  background: var(--primary);
+  color: #fff;
+  box-shadow: 0 4px 10px rgba(79,70,229,0.3);
+}
+.btn.primary:hover {
+  background: var(--primary-700);
+  transform: scale(1.05);
+  box-shadow: 0 6px 14px rgba(55,48,163,0.4);
+}
+.btn.ghost {
+  background: transparent;
+  border: 1px solid var(--muted);
+  color: var(--muted);
+}
+.btn.ghost:hover {
+  color: var(--text);
+  border-color: var(--text);
+  transform: scale(1.03);
+}
+
+.screen {
+  display: none;
+  padding: 20px 0;
+}
+.screen.active {
+  display: block;
+  animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
+
+.grid {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+.topic-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.topic-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+.topic-image {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+}
+.topic-body {
+  padding: 12px;
+}
+.topic-title {
+  margin: 0;
+  font-size: 18px;
+  color: var(--primary-700);
+}
+.topic-desc {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow);
+  transition: transform 0.2s ease;
+}
+.card:hover {
+  transform: translateY(-4px);
+}
+
+.answers {
+  display: grid;
+  gap: 12px;
+}
+.answer {
+  padding: 10px;
+  border-radius: 10px;
+  background: var(--surface);
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+}
+.answer:hover {
+  background: #f0f4f8;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+.answer.correct {
+  background: var(--success);
+  color: #fff;
+  border: 2px solid #065f46;
+  box-shadow: 0 0 12px rgba(16, 185, 129, 0.6);
+}
+.answer.wrong {
+  background: var(--danger);
+  color: #fff;
+  border: 2px solid #7f1d1d;
+  box-shadow: 0 0 12px rgba(239, 68, 68, 0.6);
+}
+.answer.selected {
+  transform: scale(1.05);
+  box-shadow: 0 0 10px rgba(79,70,229,0.4);
+}
+
+/* رسالة الخطأ */
+.error-message {
+  color: var(--danger);
+  font-size: 14px;
+  margin-top: 10px;
+  text-align: center;
+}
+
+/* صفحة النتيجة للثقافة العامة */
+.header_text {
+  font-size: 2.2em;
+  color: var(--primary);
+  margin-bottom: 20px;
+}
+
+.gif_container img {
+  width: 100%;
+  max-width: 400px;
+  height: auto;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin-top: 20px;
+}
